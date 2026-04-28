@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Sign In</title>
+</head>
+<link rel="stylesheet" href="signin.css">
+<body>
+    <div class="login-box">
+        <div class="logo">
+            <div style="font-size: 50px;">🎓</div>
+            <h1>University Portal</h1>
+        </div>
+
+        <h2>Student Sign In</h2>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>Student ID or Email:</label>
+                <input type="text" id="studentId" placeholder="AB123456 or student@uni.edu">
+                <div class="error-message" id="studentIdError">Please enter valid Student ID or Email</div>
+            </div>
+
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="password" placeholder="Enter your password">
+                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+            
+            <div class="show-password-text">
+                <a id="showPassword">Show Password</a>
+            </div>
+        </form>
+
+        <div class="links">
+            <a href="forgot pas.html" class="forgot-password">Forgot Password?</a>
+            <a href="signupp.html">Don't have an account? Sign Up</a>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+
+            const form = document.getElementById('loginForm');
+            const studentId = document.getElementById('studentId');
+            const password = document.getElementById('password');
+            const loginBtn = document.getElementById('loginBtn');
+            const showPassword = document.getElementById('showPassword');
+
+            showPassword.addEventListener('click', function() {
+                if (password.type === 'password') {
+                    password.type = 'text';
+                    showPassword.textContent = 'Hide Password';
+                } else {
+                    password.type = 'password';
+                    showPassword.textContent = 'Show Password';
+                }
+            });
+
+            form.onsubmit = function() {
+                if (checkStudentId() && checkPassword()) {
+                    login();
+                }
+                return false; 
+            };
+
+            studentId.oninput = checkStudentId;
+
+            password.oninput = checkPassword;
+
+            function checkStudentId() {
+                const value = studentId.value.trim();
+                const errorMsg = document.getElementById('studentIdError');
+                
+                studentId.classList.remove('error');
+                errorMsg.style.display = 'none';
+
+                if (value === '') {
+                    showError(studentId, errorMsg, 'Student ID is required');
+                    return false;
+                }
+
+                const isStudentId = /^[A-Z]{2}\d{6}$/.test(value);
+                const isEmail = /\S+@\S+\.\S+/.test(value);
+                
+                if (!isStudentId && !isEmail) {
+                    showError(studentId, errorMsg, 'Enter Student ID (AB123456) or Email');
+                    return false;
+                }
+
+                return true;
+            }
+
+            function checkPassword() {
+                const value = password.value;
+                const errorMsg = document.getElementById('passwordError');
+                
+
+                password.classList.remove('error');
+                errorMsg.style.display = 'none';
+
+                if (value.length < 6) {
+                    showError(password, errorMsg, 'Password must be 6+ characters');
+                    return false;
+                }
+                return true;
+            }
+
+            function showError(input, errorMsg, message) {
+                input.classList.add('error');
+                errorMsg.textContent = message;
+                errorMsg.style.display = 'block';
+            }
+
+
+            function login() {
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Logging in...';
+                loginBtn.style.backgroundColor = '#95a5a6';
+
+                setTimeout(function() {
+
+                    loginBtn.textContent = 'Login Success!';
+                    loginBtn.style.backgroundColor = '#27ae60';
+                    
+                    alert('✅ Welcome to University Portal!\n\nDashboard loading...');
+                    
+                    window.location.href = 'neewww dashboard.html'; 
+                    
+                }, 2000);
+            }
+        };
+    </script>
+</body>
+</html>

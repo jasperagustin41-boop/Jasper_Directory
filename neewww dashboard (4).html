@@ -1,0 +1,209 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Jasper School University Directory</title>
+    <link rel="stylesheet" href="neeww dashboard.css">
+
+</head>
+<body>
+    <header>
+        <h1>Philippines School University Directory</h1>
+        <p>Find your perfect university!</p>
+        <li><a href="index.html"><button>Log Out</button></a></li>
+        
+    </header>
+    <div class="container">
+        <h1>🔍 University Search</h1>
+        
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search for universities... ()">
+            <button class="search-btn" onclick="performSearch()">Search</button>
+        </div>
+    </div>
+
+    <!-- Popup Results -->
+    <div class="popup" id="searchPopup">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup()">&times;</button>
+            <h2 style="margin-bottom: 20px; color: #2d3748;">Search Results</h2>
+            <div id="searchResults"></div>
+        </div>
+    </div>
+
+    <script>
+
+        const universities = [
+            { name: "Bulacan Polytechnic college", location: "Macarthur highway malolos Bulacan", rating: "★★★★" },
+            { name: "Centro Escolar university Malolos", location: "1st Flr, Pilar Hidalgo Lim Bldg, Km 44 MacArthur Hwy, Malolos, 1102 Bulacan", description: "Top tech university near Silicon Valley with excellent engineering programs.", rating: "★★★★" },
+            { name: "Universidad De Manila", location: "HXRJ+QJX, 659-A Cecilia Muñoz St, Ermita, Manila, 1000 Metro Manila", description: "Massachusetts Institute of Technology - leader in science and engineering.", rating: "★★★★★" },
+            { name: "Oxford University", location: "Oxford, UK", description: "One of the oldest universities in the world with rich history and tradition.", rating: "★★★★☆" },
+            { name: "PRMSU College of Communication and Information Technology", location: "8X8M+R74, Iba, Zambales", description: "Top public university known for research and innovation.", rating: "★★★★★" },
+            { name: "University of Cebu - Banilad Campus", location: "6000 Gov. M. Cuenco Ave, Cebu City, 6000 Cebu", description: "Ivy League with strong programs in humanities and social sciences.", rating: "★★★★☆" },
+            { name: "Davao Oriental State University— Main Campus", location: "Guang-guang, City of Mati, 8200 Davao Oriental", description: "Private Ivy League with beautiful campus and excellent academics.", rating: "★★★★★" },
+            { name: "University of Baguio", location: "CH8W+3X5, Gen. Luna Rd, Baguio, 2600 Benguet", description: "World-renowned for science, medicine, and humanities.", rating: "★★★★★" }
+              
+           
+        ];
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (query === '') {
+                alert('Please enter something to search!');
+                return;
+            }
+
+            showLoading();
+            setTimeout(() => {
+                doSearch(query);
+            }, 1000); 
+        }
+
+        function doSearch(query) {
+            const results = universities.filter(uni => 
+                uni.name.toLowerCase().includes(query) || 
+                uni.location.toLowerCase().includes(query)
+            );
+
+            showResults(results, query);
+        }
+
+        function showResults(results, query) {
+            const resultsDiv = document.getElementById('searchResults');
+            
+            if (results.length === 0) {
+                resultsDiv.innerHTML = `
+                    <div class="no-results">
+                        <h3> No universities found</h3>
+                        <p>No results for "<strong>${query}</strong>"</p>
+                       
+                `;
+            } else {
+                resultsDiv.innerHTML = results.map(uni => `
+                    <div class="result-item">
+                        <div class="result-name">${uni.name}</div>
+                        <div class="result-info">
+                            📍 ${uni.location}<br>
+                            ⭐ ${uni.rating}<br>
+                            
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('searchPopup').style.display = 'flex';
+        }
+
+        function showLoading() {
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Searching universities...</p>
+                </div>
+            `;
+            document.getElementById('searchPopup').style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('searchPopup').style.display = 'none';
+        }
+
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+       
+        document.getElementById('searchPopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+    </script>
+</body>
+</html>
+
+        <div class="features">
+            <div class="feature">
+                <h3>10,000+ Schools</h3>
+                <p>university all over the in the Philippines</p>
+            </div>
+            <div class="feature">
+                <h3> Verified Info</h3>
+                <p>All information is checked and updated</p>
+            </div>
+            <div class="feature">
+                <h3> Mobile Friendly</h3>
+                <p>Works great on phones and tablets</p>
+            </div>
+        </div>
+
+        <h2>Popular Universities</h2>
+        <div class="universities">
+           
+
+               
+                <div><img src="bsu.jpeg"alt=""</div>
+                <div class="">
+                    <h3 class="uni-name">Bulacan state university</h3>
+                    <p class="uni-location">Malolos, Bulacan</p>
+                    <p>Top ranked university with excellent programs</p>
+                </div>
+            </div>
+
+           
+         <div><img src="laco.jpeg"alt=""</div>
+                <div class="uni-info">
+                    <h3 class="uni-name">La Consolacion University Philippines</h3>
+                    <p class="uni-location">Capitol View Park, Catmon Rd, Bulihan, Malolos, 3000 Bulacan</p>
+                    <p>World-class research and innovation</p>
+                </div>
+            </div>
+
+            
+            
+              <div><img src="marcelo.jpeg"alt=""</div>  
+                <div class="uni-info">
+                    <h3 class="uni-name">Marcelo H.del Pilar National High school</h3>
+                    <p class="uni-location">School Road, Malolos, 3000 Bulacan</p>
+                    <p>Leader in science and technology</p>
+                </div>
+            </div>
+
+            
+                  <div><img src="Ceu.jpeg"alt=""</div> 
+                <div class="uni-info">
+                    <h3 class="uni-name">Centro Escolar university Malolos Campus</h3>
+                    <p class="uni-location">1st Flr, Pilar Hidalgo Lim Bldg, Km 44 MacArthur Hwy, Malolos, 1102 Bulacan</p>
+                    <p>One of the oldest universities in the world</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 School University Directory. All rights reserved</p>
+        <p>Find your dream school today!</p>
+    </footer>
+
+    <script>
+
+        function searchUniversities() {
+            alert("Searching for universities... (This is just a demo!)");
+
+        }
+
+       
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchUniversities();
+            }
+        });
+    </script>
+</body>
+</html
